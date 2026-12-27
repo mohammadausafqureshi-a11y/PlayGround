@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07110f" />
+  <title>APEX — Formula Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main class="game-shell">
+    <div id="world" aria-label="3D racing circuit"></div>
+    <div class="world-vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Apex home"><span class="brand-mark">A</span><span>APEX<span class="brand-dot">.</span></span><span class="brand-divider"></span><span class="brand-sub">MOTORSPORT</span></a>
+      <div class="session-pill"><span class="live-dot"></span><span id="session-label">RACE SESSION</span></div>
+      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound"><span class="sound-icon">♫</span><span>ENGINE AUDIO</span><span class="sound-state">OFF</span></button>
+    </header>
+
+    <section class="intro-panel" id="intro-panel">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE 2025 GRAND PRIX</div>
+      <h1>CHASE<br/>THE <span>APEX.</span></h1>
+      <p class="intro-copy">One circuit. Three laps. Make every corner count.</p>
+      <div class="event-card">
+        <div class="event-top"><div><span class="micro-label">ROUND 04</span><strong>MONACO<br/>HARBOR GP</strong></div><div class="event-flag">🇲🇨</div></div>
+        <div class="event-divider"></div>
+        <div class="event-meta"><span><i class="meta-icon">⌁</i> 3.34 KM</span><span><i class="meta-icon">◷</i> 3 LAPS</span><span><i class="meta-icon">☀</i> DRY</span></div>
+      </div>
+      <button class="start-button" id="start-button"><span>START YOUR ENGINE</span><span class="button-arrow">↗</span></button>
+      <div class="start-note"><span class="keycap">ENTER</span> OR CLICK TO RACE</div>
+      <div class="intro-footer"><span>FORMULA RACING · SEASON 25</span><span>01 / 04</span></div>
+    </section>
+
+    <section class="race-hud hidden" id="race-hud" aria-live="polite">
+      <div class="hud-top-left"><div class="position-box"><span class="hud-label">POSITION</span><strong id="position-value">1<span>ST</span></strong></div><div class="lap-box"><span class="hud-label">LAP</span><strong><span id="lap-value">01</span><i>/</i>03</strong></div></div>
+      <div class="leaderboard"><div class="leaderboard-title"><span>RUNNING ORDER</span><span>GAP</span></div><div id="leaderboard-rows"></div></div>
+      <div class="hud-bottom">
+        <div class="speedometer"><div class="speed-number"><strong id="speed-value">000</strong><span>KM/H</span></div><div class="gear-readout"><span class="hud-label">GEAR</span><b id="gear-value">N</b></div><div class="rpm-track"><span id="rpm-bar"></span></div><div class="speed-caption">PUSH TO THE LIMIT</div></div>
+        <div class="map-wrap"><span class="hud-label">CIRCUIT MAP</span><canvas id="minimap" width="190" height="130"></canvas></div>
+      </div>
+      <div class="race-toast" id="race-toast">LIGHTS OUT AND AWAY WE GO</div>
+    </section>
+
+    <div class="countdown hidden" id="countdown">3</div>
+    <div class="finish-panel hidden" id="finish-panel"><div class="eyebrow"><span class="eyebrow-line"></span> CHEQUERED FLAG</div><h2 id="finish-title">RACE COMPLETE</h2><p id="finish-copy">The circuit remembers every corner.</p><div class="finish-stats"><div><span>FINAL POSITION</span><b id="finish-position">1ST</b></div><div><span>RACE TIME</span><b id="finish-time">00:00.0</b></div></div><button class="start-button" id="restart-button"><span>RACE AGAIN</span><span class="button-arrow">↗</span></button></div>
+
+    <footer class="bottom-bar"><div class="track-info"><span class="track-pin">⌖</span><span>MONTE CARLO</span><span class="footer-separator">/</span><span class="footer-muted">43°44' N · 7°25' E</span></div><div class="weather"><span class="sun-icon">☀</span><span>24°</span><span class="footer-separator">·</span><span>TRACK 32°</span></div><div class="control-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="hint-label">DRIVE</span><span class="keycap space-key">SPACE</span><span class="hint-label">BOOST</span></div></footer>
+    <div class="mobile-controls hidden" id="mobile-controls"><button data-control="left">◀</button><button data-control="right">▶</button><div class="mobile-pedals"><button data-control="brake">BRAKE</button><button data-control="throttle">GAS</button></div><button data-control="boost">⚡</button></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
